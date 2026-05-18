@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1E40AF">
+  <meta name="description" content="ACI CP-1 Concrete Field Testing Technician – Grade I Practice Hub. Flashcards, quizzes, matching games, and timed exams covering ASTM C172, C143, C138, C231, C173, C31, and C1064.">
+  <title>ACI CP-1 Practice Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ═══ TOP NAVIGATION ═══════════════════════════════════════════════════ -->
+  <nav class="top-nav">
+    <div class="top-nav-inner">
+      <button class="nav-back-btn" id="nav-back-btn" aria-label="Back to home">
+        ← Back
+      </button>
+      <span id="nav-logo" class="nav-logo" role="button" tabindex="0" aria-label="Go home">
+        <span>🏗️</span>ACI CP-1 Hub
+      </span>
+      <span id="nav-title" class="nav-title"></span>
+      <button class="nav-settings-btn" id="nav-settings-btn" aria-label="Open settings">⚙️</button>
+    </div>
+  </nav>
+
+  <!-- ═══ HOME SCREEN ═══════════════════════════════════════════════════════ -->
+  <div class="screen" data-screen="home">
+
+    <div class="home-hero">
+      <div class="home-hero-icon">🏗️</div>
+      <h1>ACI CP-1 Practice Hub</h1>
+      <p>Master the Concrete Field Testing Technician exam with interactive flashcards, quizzes, matching games, and timed practice exams.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-chip">Questions answered: <span class="stat-num" id="stat-answered">0</span></div>
+      <div class="stat-chip">Correct: <span class="stat-num" id="stat-correct">0</span></div>
+      <div class="stat-chip">Accuracy: <span class="stat-num" id="stat-accuracy">—</span></div>
+    </div>
+
+    <!-- Topic Filter -->
+    <div class="topic-filter">
+      <div class="topic-filter-label">Filter by ASTM Standard</div>
+      <div class="filter-chips" id="filter-chips">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Study Modes -->
+    <div class="mode-section-label">Choose a Study Mode</div>
+    <div class="mode-grid">
+      <div class="mode-card" onclick="startFlashcards()" role="button" tabindex="0">
+        <div class="mode-icon">📚</div>
+        <div class="mode-title">Flashcards</div>
+        <div class="mode-desc">Tap to flip. Mark each card as known or still learning.</div>
+      </div>
+      <div class="mode-card" onclick="startQuiz()" role="button" tabindex="0">
+        <div class="mode-icon">✅</div>
+        <div class="mode-title">Multiple Choice</div>
+        <div class="mode-desc">Instant or end-of-test feedback. See explanations.</div>
+      </div>
+      <div class="mode-card" onclick="startMatching()" role="button" tabindex="0">
+        <div class="mode-icon">🔗</div>
+        <div class="mode-title">Matching Game</div>
+        <div class="mode-desc">Match terms to their correct definitions.</div>
+      </div>
+      <div class="mode-card" onclick="startExam()" role="button" tabindex="0">
+        <div class="mode-icon">📋</div>
+        <div class="mode-title">Practice Exam</div>
+        <div class="mode-desc">Timed full exam. Navigate freely, review at end.</div>
+      </div>
+      <div class="mode-card" onclick="startLearnMode()" role="button" tabindex="0">
+        <div class="mode-icon">📖</div>
+        <div class="mode-title">Learn / Browse</div>
+        <div class="mode-desc">Browse all terms with explanations, ASTM refs & memory tricks.</div>
+      </div>
+    </div>
+
+    <!-- Reference Quick-Card -->
+    <div class="mode-section-label" style="margin-top:1rem">Quick Reference — Critical Numbers</div>
+    <div class="card" style="margin-bottom:1rem">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem 1.5rem">
+        <div>
+          <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:.4rem">⏱ Timing Rules (C172)</div>
+          <div style="font-size:.85rem;line-height:1.7">
+            <strong>5 min</strong> — obtain composite sample<br>
+            <strong>5 min</strong> — start slump/temp/air<br>
+            <strong>15 min</strong> — start cylinder molding<br>
+            <strong>10–90%</strong> — valid sampling window
+          </div>
+        </div>
+        <div>
+          <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:.4rem">📐 Key Dimensions</div>
+          <div style="font-size:.85rem;line-height:1.7">
+            <strong>4-8-12 in</strong> — slump cone (T/B/H)<br>
+            <strong>5/8 in × 24 in</strong> — tamping rod<br>
+            <strong>3 in (75 mm)</strong> — thermometer depth<br>
+            <strong>60–80°F</strong> — cylinder cure temp
+          </div>
+        </div>
+        <div>
+          <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:.4rem">🔢 C138 Formulas</div>
+          <div style="font-size:.85rem;line-height:1.7">
+            <strong>Density</strong> = (Full − Empty) / Vol<br>
+            <strong>Yield</strong> = Batch mass / Density<br>
+            <strong>Air %</strong> = [(T − D)/T] × 100<br>
+            <strong>Rel. Yield</strong> = Measured / Design
+          </div>
+        </div>
+        <div>
+          <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:.4rem">📋 SCREW (C31 Labels)</div>
+          <div style="font-size:.85rem;line-height:1.7">
+            <strong>S</strong> — Sample ID<br>
+            <strong>C</strong> — Cast date/time<br>
+            <strong>R</strong> — Rodded or vibrated<br>
+            <strong>E</strong> — Engineer/project<br>
+            <strong>W</strong> — Water added
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /home -->
+
+  <!-- ═══ FLASHCARD SCREEN ══════════════════════════════════════════════════ -->
+  <div class="screen hidden" data-screen="flashcards">
+    <div class="mode-header">
+      <div class="mode-header-top">
+        <span class="mode-badge">📚 Flashcards</span>
+        <span class="mode-counter" id="fc-counter">1 / 60</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="fc-progress-fill" style="width:0%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--text-muted)">
+        <span>✅ Known: <strong id="fc-known-count">0</strong></span>
+        <button class="btn btn-sm btn-ghost" onclick="startFlashcards()">🔀 Reshuffle</button>
+      </div>
+    </div>
+
+    <div class="flashcard-hint">Tap the card to reveal the answer</div>
+
+    <!-- Flip Card -->
+    <div class="flip-card" id="flip-card" role="button" aria-label="Click to flip card" tabindex="0">
+      <div class="flip-card-inner">
+
+        <!-- FRONT -->
+        <div class="flip-card-front">
+          <span class="card-topic-badge" id="fc-front-badge"></span>
+          <div class="card-question" id="fc-question">Loading...</div>
+          <div class="card-flip-cue">👆 Tap to reveal answer</div>
+        </div>
+
+        <!-- BACK -->
+        <div class="flip-card-back">
+          <span class="card-topic-badge" id="fc-back-badge"></span>
+          <div class="card-answer" id="fc-answer"></div>
+          <div class="card-detail card-detail-explanation">
+            <span class="card-detail-label">💡 Why this answer?</span>
+            <span id="fc-explanation"></span>
+          </div>
+          <div class="card-detail card-detail-astm">
+            <span class="card-detail-label">📌 ASTM Reference</span>
+            <span id="fc-astm-ref"></span>
+          </div>
+          <div class="card-detail card-detail-trick">
+            <span class="card-detail-label">🧠 Memory Trick</span>
+            <span id="fc-trick"></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Nav Controls -->
+    <div class="fc-nav">
+      <button class="btn btn-ghost btn-sm" onclick="prevFlashcard()">← Prev</button>
+      <div class="fc-nav-btns">
+        <button class="btn btn-sm know-btn" onclick="markCard(false)">😕 Still Learning</button>
+        <button class="btn btn-sm know-btn" onclick="markCard(true)">✅ Got It</button>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="markCard(true)">Next →</button>
+    </div>
+
+    <!-- Complete State -->
+    <div id="fc-complete" class="hidden" style="text-align:center;padding:2rem 1rem">
+      <div style="font-size:3rem;margin-bottom:.75rem">🎉</div>
+      <h2>Deck Complete!</h2>
+      <p style="margin:.5rem 0 1.5rem">You marked <strong id="fc-complete-known"></strong> of <strong id="fc-complete-total"></strong> cards as known (<strong id="fc-complete-pct"></strong>)</p>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="restartFlashcards()">🔀 Study All Again</button>
+        <button class="btn btn-accent" onclick="reviewUnknown()">📖 Review Still Learning</button>
+        <button class="btn btn-ghost" onclick="showScreen('home');renderHome()">🏠 Home</button>
+      </div>
+    </div>
+
+  </div><!-- /flashcards -->
+
+  <!-- ═══ QUIZ SCREEN ════════════════════════════════════════════════════════ -->
+  <div class="screen hidden" data-screen="quiz">
+    <div class="mode-header">
+      <div class="mode-header-top">
+        <span class="mode-badge">✅ Multiple Choice</span>
+        <div class="quiz-meta" style="gap:.35rem">
+          <span class="quiz-score-display" id="quiz-score-display">Score: 0 / 0</span>
+          <span class="mode-counter" id="quiz-counter">Q 1 of 20</span>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="quiz-progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="question-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem">
+        <div>
+          <span class="question-astm-badge" id="question-astm-badge"></span>
+          <span class="question-type-tag" id="question-type-tag"></span>
+        </div>
+        <button class="btn btn-sm calc-trigger-btn hidden" id="quiz-calc-btn" aria-label="Open calculator">
+          🧮 Calculator
+        </button>
+      </div>
+      <div class="question-text" id="question-text"></div>
+    </div>
+
+    <div class="options-list" id="options-list"></div>
+
+    <div class="explanation-panel" id="explanation-panel"></div>
+
+    <div class="quiz-actions">
+      <button class="btn btn-ghost btn-sm" id="quiz-skip-btn" onclick="skipQuestion()">Skip →</button>
+      <button class="btn btn-primary hidden" id="quiz-next-btn" onclick="nextQuizQuestion()">Next →</button>
+      <button class="btn btn-outline btn-sm" onclick="finishQuiz()">Finish &amp; Review</button>
+    </div>
+  </div><!-- /quiz -->
+
+  <!-- ═══ MATCHING SCREEN ════════════════════════════════════════════════════ -->
+  <div class="screen hidden" data-screen="matching">
+    <div class="mode-header">
+      <div class="mode-header-top">
+        <span class="mode-badge">🔗 Matching Game</span>
+        <span class="mode-counter" id="match-progress">Matched: 0 / 8</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="match-progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="matching-intro">
+      Click a <strong>Term</strong>, then click its matching <strong>Definition</strong>.
+      <br><span id="match-attempts" style="font-size:.8rem">Attempts: 0</span>
+    </div>
+
+    <div id="matching-board">
+      <div class="matching-board">
+        <div class="matching-column">
+          <div class="matching-column-label">📝 Terms</div>
+          <div id="terms-list"></div>
+        </div>
+        <div class="matching-column">
+          <div class="matching-column-label">📖 Definitions</div>
+          <div id="defs-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Complete state -->
+    <div id="match-complete" class="hidden" style="text-align:center;padding:2rem 1rem">
+      <div style="font-size:3rem;margin-bottom:.75rem">🎉</div>
+      <h2>All Matched!</h2>
+      <div class="results-stats-row">
+        <div class="result-stat">
+          <div class="result-stat-num" id="match-complete-pairs">—</div>
+          <div class="result-stat-lbl">Pairs</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-num" id="match-complete-attempts">—</div>
+          <div class="result-stat-lbl">Attempts</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-num" id="match-complete-accuracy">—</div>
+          <div class="result-stat-lbl">Accuracy</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.25rem">
+        <button class="btn btn-primary" onclick="nextMatchingRound()">🔄 New Round</button>
+        <button class="btn btn-ghost" onclick="showScreen('home');renderHome()">🏠 Home</button>
+      </div>
+    </div>
+
+  </div><!-- /matching -->
+
+  <!-- ═══ PRACTICE EXAM SCREEN ══════════════════════════════════════════════ -->
+  <div class="screen hidden" data-screen="exam">
+    <div class="mode-header">
+      <div class="mode-header-top">
+        <span class="mode-badge">📋 Practice Exam</span>
+        <div id="exam-timer-wrap" style="display:flex;align-items:center;gap:.5rem">
+          <span style="font-size:.78rem;color:var(--text-muted)">⏱</span>
+          <span class="quiz-timer" id="exam-timer">30:00</span>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="exam-progress-fill" style="width:0%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--text-muted)">
+        <span id="exam-counter">Q 1 / 20</span>
+        <span id="exam-answered-count">Answered: 0</span>
+      </div>
+    </div>
+
+    <!-- Jump navigation -->
+    <div id="exam-jump-nav" style="display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.85rem"></div>
+
+    <div class="question-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem">
+        <span class="question-astm-badge" id="exam-astm-badge"></span>
+        <button class="btn btn-sm calc-trigger-btn hidden" id="exam-calc-btn" aria-label="Open calculator">
+          🧮 Calculator
+        </button>
+      </div>
+      <div class="question-text" id="exam-question-text"></div>
+    </div>
+
+    <div class="options-list" id="exam-options-list"></div>
+
+    <div class="quiz-actions" style="margin-top:.75rem">
+      <button class="btn btn-ghost" id="exam-prev-btn" onclick="examPrev()">← Prev</button>
+      <button class="btn btn-outline btn-sm" onclick="if(confirm('Submit the exam?')) finishExam()">Submit Exam</button>
+      <button class="btn btn-primary" id="exam-next-btn" onclick="examNext()">Next →</button>
+    </div>
+  </div><!-- /exam -->
+
+  <!-- ═══ LEARN / BROWSE SCREEN ════════════════════════════════════════════ -->
+  <div class="screen hidden" data-screen="learn">
+    <h2 style="margin-bottom:1rem">📖 Browse &amp; Learn</h2>
+
+    <div class="learn-search-wrap">
+      <span class="learn-search-icon">🔍</span>
+      <input type="search" class="learn-search" id="learn-search"
+        placeholder="Search terms, answers, keywords…" autocomplete="off">
+    </div>
+
+    <div id="learn-content">
+      <!-- Rendered by JS -->
+    </div>
+  </div><!-- /learn -->
+
+  <!-- ═══ RESULTS SCREEN ════════════════════════════════════════════════════ -->
+  <div class="screen hidden" data-screen="results">
+
+    <div class="results-hero">
+      <div class="results-score-circle">
+        <div class="results-score-inner">
+          <span class="results-pct" id="results-pct">0%</span>
+          <span class="results-lbl">Score</span>
+        </div>
+      </div>
+      <div class="results-grade" id="results-grade">Keep Studying</div>
+      <p style="margin-top:.35rem;font-size:.85rem">70% or higher is the ACI passing threshold</p>
+
+      <div class="results-stats-row">
+        <div class="result-stat">
+          <div class="result-stat-num" id="result-correct" style="color:var(--success)">0</div>
+          <div class="result-stat-lbl">Correct</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-num" id="result-wrong" style="color:var(--danger)">0</div>
+          <div class="result-stat-lbl">Wrong</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-num" id="result-skipped">0</div>
+          <div class="result-stat-lbl">Skipped</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-num" id="result-total" style="color:var(--primary)">0</div>
+          <div class="result-stat-lbl">Total</div>
+        </div>
+      </div>
+
+      <div class="results-actions">
+        <button class="btn btn-danger" onclick="retryWrong()">🔁 Retry Wrong Answers</button>
+        <button class="btn btn-primary" onclick="startQuiz()">🆕 New Quiz</button>
+        <button class="btn btn-ghost" onclick="showScreen('home');renderHome()">🏠 Home</button>
+      </div>
+    </div>
+
+    <div class="results-review">
+      <h3 style="margin-bottom:.85rem">📋 Question Review</h3>
+      <div id="results-review-list"></div>
+    </div>
+
+  </div><!-- /results -->
+
+</div><!-- /#app -->
+
+<!-- ═══ SETTINGS DRAWER ══════════════════════════════════════════════════════ -->
+<div class="settings-overlay" id="settings-overlay"></div>
+<div class="settings-drawer" id="settings-drawer">
+  <div class="settings-header">
+    <h3>⚙️ Settings</h3>
+    <button class="settings-close" id="settings-close-btn" aria-label="Close settings">✕</button>
+  </div>
+
+  <!-- Feedback Mode -->
+  <div class="setting-group">
+    <div class="setting-label">Quiz Feedback Mode</div>
+    <div class="radio-group">
+      <label class="radio-option selected" data-feedback="instant">
+        <input type="radio" name="feedback" value="instant" checked> <span>⚡ Instant Feedback</span>
+      </label>
+      <label class="radio-option" data-feedback="end">
+        <input type="radio" name="feedback" value="end"> <span>📋 Review at End</span>
+      </label>
+    </div>
+    <div class="setting-description">Instant shows the explanation after each answer. Review at end shows results after all questions.</div>
+  </div>
+
+  <!-- Difficulty -->
+  <div class="setting-group">
+    <div class="setting-label">Question Difficulty</div>
+    <div class="radio-group">
+      <label class="radio-option selected" data-difficulty="all">
+        <input type="radio" name="difficulty" value="all" checked> <span>🎯 All Difficulties</span>
+      </label>
+      <label class="radio-option" data-difficulty="easy">
+        <input type="radio" name="difficulty" value="easy"> <span>🟢 Easy Only</span>
+      </label>
+      <label class="radio-option" data-difficulty="medium">
+        <input type="radio" name="difficulty" value="medium"> <span>🟡 Medium Only</span>
+      </label>
+      <label class="radio-option" data-difficulty="hard">
+        <input type="radio" name="difficulty" value="hard"> <span>🔴 Hard Only</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Question Count -->
+  <div class="setting-group">
+    <div class="setting-label">Questions per Quiz: <strong id="setting-qcount-label">20</strong></div>
+    <input type="range" class="range-slider" id="setting-qcount" min="5" max="50" step="5" value="20">
+    <div class="setting-description">Drag to set the number of questions for quiz and exam modes.</div>
+  </div>
+
+  <!-- Shuffle Toggle -->
+  <div class="setting-group">
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <strong>Shuffle Questions</strong>
+        <div class="setting-description">Randomize question order each session.</div>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="setting-shuffle" checked>
+        <span class="toggle-track"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Timed Exam Toggle -->
+  <div class="setting-group">
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <strong>Timed Practice Exam</strong>
+        <div class="setting-description">Enable countdown timer for the Practice Exam mode.</div>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="setting-timed" checked>
+        <span class="toggle-track"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Exam Minutes -->
+  <div class="setting-group">
+    <div class="setting-label">Exam Time Limit: <strong id="setting-minutes-label">30</strong> min</div>
+    <input type="range" class="range-slider" id="setting-minutes" min="10" max="120" step="5" value="30">
+  </div>
+
+  <!-- Topic Selection -->
+  <div class="setting-group">
+    <div class="setting-label">Topics to Include</div>
+    <div class="topics-grid" id="settings-topics">
+      <div class="topic-check active" data-topic="C172">
+        <span class="topic-dot" style="background:#3B82F6"></span>C172
+      </div>
+      <div class="topic-check active" data-topic="C143">
+        <span class="topic-dot" style="background:#10B981"></span>C143
+      </div>
+      <div class="topic-check active" data-topic="C1064">
+        <span class="topic-dot" style="background:#F59E0B"></span>C1064
+      </div>
+      <div class="topic-check active" data-topic="C138">
+        <span class="topic-dot" style="background:#EF4444"></span>C138
+      </div>
+      <div class="topic-check active" data-topic="C231">
+        <span class="topic-dot" style="background:#8B5CF6"></span>C231
+      </div>
+      <div class="topic-check active" data-topic="C173">
+        <span class="topic-dot" style="background:#EC4899"></span>C173
+      </div>
+      <div class="topic-check active" data-topic="C31">
+        <span class="topic-dot" style="background:#14B8A6"></span>C31
+      </div>
+      <div class="topic-check active" data-topic="CALC">
+        <span class="topic-dot" style="background:#F97316"></span>Calc
+      </div>
+      <div class="topic-check active" data-topic="EQUIP">
+        <span class="topic-dot" style="background:#6366F1"></span>Equip
+      </div>
+      <div class="topic-check active" data-topic="EXAM">
+        <span class="topic-dot" style="background:#84CC16"></span>Exam
+      </div>
+    </div>
+  </div>
+
+</div><!-- /settings-drawer -->
+
+<!-- ═══ TOAST CONTAINER ══════════════════════════════════════════════════════ -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ═══ CALCULATOR MODAL ═════════════════════════════════════════════════════ -->
+<div class="calc-overlay" id="calc-overlay"></div>
+<div class="calc-modal" id="calc-modal" role="dialog" aria-modal="true" aria-label="Formula Calculator">
+  <div class="calc-modal-header">
+    <div>
+      <h3>🧮 Formula Calculator</h3>
+      <p class="calc-modal-sub">Type numbers to calculate instantly</p>
+    </div>
+    <div style="display:flex;gap:.5rem;align-items:center">
+      <button class="btn btn-ghost btn-sm" onclick="clearCalcInputs()" title="Clear all">↺ Clear</button>
+      <button class="calc-close-btn" onclick="closeCalculator()" aria-label="Close">✕</button>
+    </div>
+  </div>
+
+  <div class="calc-tabs-wrap">
+    <div class="calc-tabs" id="calc-tabs">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <div class="calc-body" id="calc-body">
+    <!-- Rendered by JS -->
+  </div>
+</div>
+
+<!-- Exam jump button styles (inline for simplicity) -->
+<style>
+  .exam-jump-btn {
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    font-size: .78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s;
+    color: var(--text-muted);
+  }
+  .exam-jump-btn.answered  { background: var(--primary-lt); border-color: var(--primary); color: var(--primary); }
+  .exam-jump-btn.current   { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .exam-jump-btn:hover:not(.current) { border-color: var(--primary); }
+</style>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
